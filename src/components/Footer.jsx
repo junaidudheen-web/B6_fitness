@@ -31,10 +31,10 @@ const Footer = () => {
         <div className="footer-col">
           <Link to="/" className="footer-logo">
             <Dumbbell className="logo-icon" />
-            <span>B6 FITNESS <span className="text-primary">360</span></span>
+            <span>G6 FITNESS <span className="text-primary">360</span></span>
           </Link>
           <p className="footer-desc">
-            Experience complete fitness, recovery, and wellness at B6 Fitness 360, Kondotty. We are a premium fitness destination offering advanced training under one roof.
+            Experience complete fitness, recovery, and wellness at G6 Fitness 360, Kondotty. We are a premium fitness destination offering advanced training under one roof.
           </p>
           <div className="social-links">
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><InstagramIcon /></a>
@@ -67,7 +67,7 @@ const Footer = () => {
             </li>
             <li>
               <Mail className="text-primary" size={20} />
-              <span>info@b6fitness360.com</span>
+              <span>info@g6fitness360.com</span>
             </li>
           </ul>
         </div>
@@ -88,8 +88,12 @@ const Footer = () => {
       </div>
       
       <div className="footer-bottom">
-        <div className="container">
-          <p>&copy; {new Date().getFullYear()} B6 Fitness 360. All Rights Reserved.</p>
+        <div className="container footer-bottom-inner">
+          <p>&copy; {new Date().getFullYear()} G6 Fitness 360. All Rights Reserved.</p>
+          <div className="footer-legal-links">
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms-of-service">Terms of Service</Link>
+          </div>
         </div>
       </div>
     </footer>

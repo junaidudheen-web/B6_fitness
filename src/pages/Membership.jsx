@@ -28,7 +28,7 @@ const Membership = () => {
       name: "Premium Plan",
       price: billingCycle === 'monthly' ? "2,500" : "25,000",
       period: billingCycle === 'monthly' ? "/ month" : "/ year",
-      desc: "The full B6 Fitness 360 experience with recovery options.",
+      desc: "The full G6 Fitness 360 experience with recovery options.",
       features: [
         { name: "Access to Gym Floor", included: true },
         { name: "Premium Equipment Usage", included: true },

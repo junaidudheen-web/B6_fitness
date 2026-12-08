@@ -1,0 +1,152 @@
+.legal-page-header {
+  height: 340px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  margin-top: 80px;
+}
+
+.legal-header-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  z-index: 1;
+}
+
+.legal-header-content {
+  position: relative;
+  z-index: 2;
+}
+
+.legal-header-content h1 {
+  font-size: 3.2rem;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.legal-header-content p {
+  font-size: 1.1rem;
+  color: #ddd;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.legal-updated {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  color: var(--primary-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.legal-content-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.legal-intro-card {
+  margin-bottom: 2rem;
+  border-left: 3px solid var(--primary-color);
+}
+
+.legal-intro-card:hover {
+  transform: none;
+}
+
+.legal-intro-card p {
+  color: var(--text-light);
+  font-size: 1.02rem;
+}
+
+.legal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.legal-section-card:hover {
+  transform: none;
+}
+
+.legal-section-card h2 {
+  font-size: 1.45rem;
+  margin-bottom: 0.85rem;
+  color: var(--primary-color);
+}
+
+.legal-section-card p {
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.legal-section-card p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-section-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.legal-section-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+}
+
+.legal-section-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.legal-contact-box {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.legal-contact-box:hover {
+  transform: none;
+}
+
+.legal-contact-box h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.legal-contact-box p {
+  color: var(--text-muted);
+}
+
+.legal-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .legal-page-header {
+    height: 290px;
+  }
+
+  .legal-header-content h1 {
+    font-size: 2.3rem;
+  }
+}

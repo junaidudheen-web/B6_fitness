@@ -65,7 +65,7 @@ const Contact = () => {
                   <div className="icon-wrap"><MapPin size={24} /></div>
                   <div className="info-text">
                     <h4>Location</h4>
-                    <p>B6 Fitness 360 Building, Main Road, Kondotty, Kerala 673638</p>
+                    <p>G6 Fitness 360 Building, Main Road, Kondotty, Kerala 673638</p>
                   </div>
                 </div>
                 
@@ -81,7 +81,7 @@ const Contact = () => {
                   <div className="icon-wrap"><Mail size={24} /></div>
                   <div className="info-text">
                     <h4>Email</h4>
-                    <p>info@b6fitness360.com<br />support@b6fitness360.com</p>
+                    <p>info@g6fitness360.com<br />support@g6fitness360.com</p>
                   </div>
                 </div>
 
@@ -134,7 +134,7 @@ const Contact = () => {
       {/* Map Section */}
       <section className="map-section">
         <iframe 
-          title="B6 Fitness Location"
+          title="G6 Fitness Location"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3913.3838421869854!2d75.9610214!3d11.1416418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba64ee202611a51%3A0xc3c5f4b52e3e578!2sKondotty%2C%20Kerala!5e0!3m2!1sen!2sin!4v1683100000000!5m2!1sen!2sin" 
           width="100%" 
           height="450" 

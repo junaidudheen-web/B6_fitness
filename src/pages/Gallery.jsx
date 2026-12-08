@@ -43,7 +43,7 @@ const Gallery = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            A glimpse into the B6 Fitness 360 experience.
+            A glimpse into the G6 Fitness 360 experience.
           </motion.p>
         </div>
       </section>

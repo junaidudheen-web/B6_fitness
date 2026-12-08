@@ -57,8 +57,8 @@ const About = () => {
               transition={{ duration: 0.8 }}
               className="story-text"
             >
-              <h2>The <span className="text-primary">B6 Fitness 360</span> Story</h2>
-              <p>Founded with a passion for transforming lives, B6 Fitness 360 was established to fill the gap for a truly premium fitness and wellness center in Kondotty. We realized that fitness is not just about lifting weights; it's a 360-degree approach encompassing training, nutrition, recovery, and a supportive community.</p>
+              <h2>The <span className="text-primary">G6 Fitness 360</span> Story</h2>
+              <p>Founded with a passion for transforming lives, G6 Fitness 360 was established to fill the gap for a truly premium fitness and wellness center in Kondotty. We realized that fitness is not just about lifting weights; it's a 360-degree approach encompassing training, nutrition, recovery, and a supportive community.</p>
               <p>Our facility is meticulously designed to provide an inspiring environment where members can push their limits while enjoying luxurious amenities. From our high-end equipment to our dedicated recovery zones, every detail is crafted to elevate your fitness journey.</p>
             </motion.div>
           </div>
@@ -93,7 +93,7 @@ const About = () => {
       <section className="why-us-section section-padding">
         <div className="container">
           <div className="section-header text-center">
-            <h2>Why Choose <span className="text-primary">B6 Fitness 360</span></h2>
+            <h2>Why Choose <span className="text-primary">G6 Fitness 360</span></h2>
             <p>We redefine what a gym experience should be.</p>
           </div>
           <motion.div 

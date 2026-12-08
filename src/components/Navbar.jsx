@@ -36,7 +36,7 @@ const Navbar = () => {
       <div className="container nav-container">
         <Link to="/" className="nav-logo">
           <Dumbbell className="logo-icon" />
-          <span>B6 FITNESS <span className="text-primary">360</span></span>
+          <span>G6 FITNESS <span className="text-primary">360</span></span>
         </Link>
 
         <nav className={`nav-menu ${isOpen ? 'active' : ''}`}>

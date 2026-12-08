@@ -91,8 +91,10 @@ const Home = () => {
       `https://res.cloudinary.com/daqnnlvlm/image/upload/f_auto,q_auto,w_960/v1777801438/ezgif-frame-${(index + 1).toString().padStart(3, '0')}.png`
     );
 
-    let lastFrameIndex = 0;
-    let ticking = false;
+    let currentFrameIndex = 0;
+    let targetFrameIndex = 0;
+    let lastDrawnFrame = -1;
+    let rafId = null;
 
     const images = new Array(frameCount);
 
@@ -101,22 +103,23 @@ const Home = () => {
       const img = new Image();
       img.src = currentFrame(i);
       img.onload = () => {
-        if (i === lastFrameIndex) {
+        if (i === Math.round(currentFrameIndex)) {
           requestAnimationFrame(() => {
             context.drawImage(img, 0, 0, canvas.width, canvas.height);
+            lastDrawnFrame = i;
           });
         }
       };
       images[i] = img;
     };
 
-    // Preload first 20 frames immediately for performance
-    for (let i = 0; i < 20; i++) {
+    // Preload first 30 frames immediately for better initial performance
+    for (let i = 0; i < 30; i++) {
       loadImage(i);
     }
 
     // Load remaining frames in small batches so we don't freeze the main thread
-    let currentLoadIndex = 20;
+    let currentLoadIndex = 30;
     const loadRemaining = setInterval(() => {
       if (currentLoadIndex >= frameCount) {
         clearInterval(loadRemaining);
@@ -129,55 +132,56 @@ const Home = () => {
 
     if (images[0] && images[0].complete) {
       context.drawImage(images[0], 0, 0, canvas.width, canvas.height);
+      lastDrawnFrame = 0;
     }
 
     const updateCanvas = (frameIndex) => {
+      if (frameIndex === lastDrawnFrame) return; // Optimization to prevent redundant drawing
+      
       // Dynamically load the frame if it hasn't started loading yet
       if (!images[frameIndex]) {
         loadImage(frameIndex);
       }
       if (images[frameIndex] && images[frameIndex].complete) {
         context.drawImage(images[frameIndex], 0, 0, canvas.width, canvas.height);
+        lastDrawnFrame = frameIndex;
+      }
+    };
+
+    const renderLoop = () => {
+      // Linear interpolation (lerp) for buttery smooth frame transitions
+      currentFrameIndex += (targetFrameIndex - currentFrameIndex) * 0.1;
+      
+      const frameToDraw = Math.round(currentFrameIndex);
+      updateCanvas(frameToDraw);
+      
+      // Keep requesting animation frames until we reach the target
+      if (Math.abs(targetFrameIndex - currentFrameIndex) > 0.05) {
+        rafId = requestAnimationFrame(renderLoop);
+      } else {
+        currentFrameIndex = targetFrameIndex;
+        updateCanvas(Math.round(targetFrameIndex));
+        rafId = null;
       }
     };
 
     const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const heroRect = hero.getBoundingClientRect();
-          const scrollPos = -heroRect.top;
-          const scrollMax = heroRect.height - window.innerHeight;
-          
-          if (scrollPos < 0) {
-             if (lastFrameIndex !== 0) {
-                lastFrameIndex = 0;
-                updateCanvas(0);
-             }
-             ticking = false;
-             return;
-          }
-          
-          if (scrollPos > scrollMax) {
-             const lastIdx = frameCount - 1;
-             if (lastFrameIndex !== lastIdx) {
-                lastFrameIndex = lastIdx;
-                updateCanvas(lastIdx);
-             }
-             ticking = false;
-             return;
-          }
-          
-          const scrollFraction = scrollMax > 0 ? Math.max(0, Math.min(1, scrollPos / scrollMax)) : 0;
-          const frameIndex = Math.min(frameCount - 1, Math.floor(scrollFraction * frameCount));
-          
-          if (frameIndex !== lastFrameIndex) {
-            lastFrameIndex = frameIndex;
-            updateCanvas(frameIndex);
-          }
-          
-          ticking = false;
-        });
-        ticking = true;
+      const heroRect = hero.getBoundingClientRect();
+      const scrollPos = -heroRect.top;
+      const scrollMax = heroRect.height - window.innerHeight;
+      
+      if (scrollPos < 0) {
+         targetFrameIndex = 0;
+      } else if (scrollPos > scrollMax) {
+         targetFrameIndex = frameCount - 1;
+      } else {
+         const scrollFraction = scrollMax > 0 ? scrollPos / scrollMax : 0;
+         targetFrameIndex = scrollFraction * (frameCount - 1);
+      }
+      
+      // Start the render loop if it's not already running
+      if (!rafId) {
+         rafId = requestAnimationFrame(renderLoop);
       }
     };
 
@@ -188,6 +192,7 @@ const Home = () => {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       clearInterval(loadRemaining);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -217,7 +222,7 @@ const Home = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="hero-subtitle"
             >
-              Experience complete fitness, recovery, and wellness at B6 Fitness 360, Kondotty.
+              Experience complete fitness, recovery, and wellness at G6 Fitness 360, Kondotty.
             </motion.p>
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -243,8 +248,8 @@ const Home = () => {
             className="about-grid"
           >
             <motion.div variants={itemVariants} className="about-text">
-              <h2>Welcome to <span className="text-primary">B6 Fitness 360</span></h2>
-              <p>B6 Fitness 360 is a premium fitness destination offering advanced training, recovery, and lifestyle facilities under one roof. Our state-of-the-art center in Kondotty is designed to provide you with an unparalleled fitness experience.</p>
+              <h2>Welcome to <span className="text-primary">G6 Fitness 360</span></h2>
+              <p>G6 Fitness 360 is a premium fitness destination offering advanced training, recovery, and lifestyle facilities under one roof. Our state-of-the-art center in Kondotty is designed to provide you with an unparalleled fitness experience.</p>
               <Link to="/about" className="about-link">Read Our Story <ArrowRight size={18} /></Link>
             </motion.div>
             <motion.div variants={itemVariants} className="about-stats">
@@ -393,7 +398,7 @@ const Home = () => {
             className="cta-content"
           >
             <h2>Start Your Fitness Journey Today</h2>
-            <p>Join B6 Fitness 360 and transform your life.</p>
+            <p>Join G6 Fitness 360 and transform your life.</p>
             <div className="cta-buttons">
               <Link to="/membership" className="btn btn-primary">Join Now</Link>
               <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="btn btn-outline">WhatsApp Us</a>
